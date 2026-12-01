@@ -1,0 +1,22 @@
+services:
+  forge:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: dashforge
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DASHFORGE_HOME: /app
+    volumes:
+      - ../data:/app/data
+      - ../secrets:/app/secrets
+      - ../exports:/app/exports
+      - ../config:/app/config:ro
+    command: ["python", "-m", "dashforge", "run"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

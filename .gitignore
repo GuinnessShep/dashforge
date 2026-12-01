@@ -1,0 +1,38 @@
+# DashForge
+
+Local runtime data
+data/
+exports/
+logs/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Research scratch output
+research/*.json
+research/*.out
+research/*.log
+
+# Secrets – NEVER commit
+secrets/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,85 @@
+name: forge
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Run duration in seconds"
+        required: false
+        default: "300"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dashforge
+  cancel-in-progress: false
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Restore local cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data
+            exports
+          key: forge-state-${{ github.run_id }}
+          restore-keys: |
+            forge-state-
+
+      - name: Pull private vault state
+        continue-on-error: true
+        env:
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+          VAULT_REPO: ${{ secrets.VAULT_REPO }}
+        run: python -m dashforge state pull
+
+      - name: Forge
+        env:
+          GITHUB_TOKENS: ${{ secrets.GH_TOKEN_POOL }}
+          DASHSCOPE_PROXIES: ${{ secrets.DASHSCOPE_PROXIES }}
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+          VAULT_REPO: ${{ secrets.VAULT_REPO }}
+        run: python -m dashforge run --seconds ${{ github.event.inputs.seconds || '300' }}
+
+      - name: Publish to private vault
+        if: success()
+        env:
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+          VAULT_REPO: ${{ secrets.VAULT_REPO }}
+        run: python -m dashforge publish
+
+      - name: Save local cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data
+            exports
+          key: forge-state-${{ github.run_id }}
+
+      - name: Upload public report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashforge-report-${{ github.run_number }}
+          path: |
+            exports/report.md
+            exports/stats.json
+          retention-days: 14
+          if-no-files-found: ignore

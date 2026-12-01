@@ -1,0 +1,73 @@
+# DashScope surface researched 2026-12-01.
+# Docs:
+#   https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+#   https://www.alibabacloud.com/help/en/model-studio/regions
+#   https://www.alibabacloud.com/help/en/model-studio/get-api-key
+#   https://www.alibabacloud.com/help/en/model-studio/error-code
+#
+# Keys are region-specific. Standard keys only work on standard (sk-) endpoints.
+# Plan keys (sk-sp-) work on coding/token-plan endpoints.
+regions:
+  - name: intl
+    label: Singapore (intl)
+    region_id: ap-southeast-1
+    base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    key_kinds: [standard]
+    order: 10
+
+  - name: cn
+    label: China Beijing
+    region_id: cn-beijing
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    key_kinds: [standard]
+    order: 20
+
+  - name: hk
+    label: China Hong Kong
+    region_id: cn-hongkong
+    base_url: https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode/v1
+    key_kinds: [standard]
+    order: 30
+
+  - name: coding_intl
+    label: Coding Plan Intl
+    region_id: ap-southeast-1
+    base_url: https://coding-intl.dashscope.aliyuncs.com/v1
+    key_kinds: [plan]
+    order: 5
+
+  - name: coding_cn
+    label: Coding Plan China
+    region_id: cn-beijing
+    base_url: https://coding.dashscope.aliyuncs.com/v1
+    key_kinds: [plan]
+    order: 15
+
+  - name: token_plan_intl
+    label: Token Plan Intl
+    region_id: ap-southeast-1
+    base_url: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+    key_kinds: [plan]
+    order: 10
+
+# STRICT flagship checks only. No cheap models are ever used to qualify a key.
+models:
+  - id: qwen4-max
+    label: QWEN 4 MAX
+    aliases: [qwen4-max]
+    extra:
+      enable_thinking: false
+    primary: true
+
+  - id: kimi-k3.1-pro
+    label: KIMI K3.1
+    aliases: [kimi-k3.1-pro, kimi-k3.1, kimi-k3]
+    extra:
+      enable_thinking: false
+    primary: false
+
+  - id: glm-5.3
+    label: GLM 5.3
+    aliases: [glm-5.3, ZHIPU/GLM-5.3]
+    extra: {}
+    primary: false

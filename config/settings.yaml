@@ -1,0 +1,77 @@
+app:
+  name: DashForge
+  version: 1.0.0
+
+storage:
+  db: data/dashforge.db
+  evidence: data/evidence
+  exports: exports
+  logs: data/logs
+
+secrets:
+  tokens_file: secrets/github_tokens.txt
+  proxies_file: secrets/proxies.txt
+  vault_token_env: VAULT_TOKEN
+  vault_repo_env: VAULT_REPO
+
+github:
+  api: https://api.github.com
+  search_per_min: 10
+  core_concurrency: 24
+  fetch_concurrency: 16
+  per_page: 100
+  max_pages: 10
+  user_agent: dashforge/1.0 (+https://github.com)
+  request_timeout: 35
+  search_timeout: 40
+
+harvest:
+  backfill_enabled: true
+  commits_enabled: true
+  issues_enabled: true
+  commit_interval: 90
+  issues_interval: 900
+  commit_lookback_minutes: 240
+  commit_overlap_minutes: 45
+  issue_lookback_days: 3
+  max_candidates_per_file: 50
+  max_file_bytes: 900000
+  backfill_batch: 100
+
+validation:
+  workers: 12
+  global_concurrency: 40
+  timeout: 45
+  connect_timeout: 15
+  max_attempts: 2
+  recheck_working_hours: 6
+  recheck_auth_hours: 24
+  recheck_dead_days: 7
+  retry_rate_limit_minutes: 15
+  retry_transient_minutes: 30
+  accept_reasoning_only: true
+  probe_prompt: "Reply with exactly: FORGE_OK"
+  request_max_tokens: 8
+  probe_temperature: 0
+
+proxy:
+  enabled: true
+  check_interval: 900
+  max_inflight: 12
+  timeout: 12
+
+export:
+  min_confidence: 0.55
+  top_proofs: 25
+  report_name: report.md
+
+publish:
+  enabled: false
+  repo: dashforge-vault
+  private: true
+  state_path: state/dashforge.db.gz
+  exports_path: vault
+
+logging:
+  level: INFO
+  keep_files: 5

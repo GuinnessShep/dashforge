@@ -1,0 +1,4 @@
+# Runtime deps pinned for reproducible Actions runs
+httpx>=0.28,<1.0
+PyYAML>=6.0
+rich>=13.0
